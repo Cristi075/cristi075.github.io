@@ -3,12 +3,14 @@ layout: post
 title:  "HTB Business CTF 2025 - Dashboarded writeup"
 date:   2025-05-25 00:00:00 +0300
 categories: HTB_Business_CTF_2025 CTF Cloud AWS AWS_api_gateway
-summary: Writeup for the Unveiled challenge from HTB's Business CTF from 2023. This challenge involved exploiting a misconfigured s3 service.
+summary: Writeup for the Dashboarded challenge from HTB's Business CTF 2025. This challenge involved exploiting a SSRF vulnerability in an AWS app and some simple post-exploitation techniques.
 ---
 
 
 Dashboarded was a challenge at the HTB Business CTF 2025 (*cough* Global Cyber Skills Benchmark CTF 2025 *cough*) from the 'Cloud' category.  
 For this challenge we get a single public IP address: 3.15.107.79.
+
+In this challenge, I got the chance to use some cloud-specific SSRF attacks and I learned about some AWS tools.  
 
 On that IP address, we find a web app displaying some data.  
 ![The webpage]({{site.baseurl}}/assets/img/HTB_Business_CTF_2025/dashboarded/dashboarded_01.png){: .center-image}

@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPostDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = new Set(posts.flatMap((post) => post.data.tags));
+  return [...tags].map((tag) => ({
+    params: { tag },
+    props: {
+      posts: posts
+        .filter((post) => post.data.tags.includes(tag))
+        .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
+    },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+<BaseLayout title={`Tag: ${tag}`}>
+  <div class="post_list">
+    <h3>Tag: {tag}</h3>
+    <ul>
+      {posts.map((post) => (
+        <li>
+          <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+          <time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

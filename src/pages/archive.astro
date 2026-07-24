@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatArchiveDate, formatYear } from '../lib/format';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const byYear = new Map<string, typeof posts>();
+for (const post of posts) {
+  const year = formatYear(post.data.date);
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year)!.push(post);
+}
+---
+<BaseLayout title="Archive">
+  <section class="post_list">
+    {[...byYear.entries()].map(([year, yearPosts]) => (
+      <>
+        <h3>{year}</h3>
+        <ul>
+          {yearPosts.map((post) => (
+            <li>
+              <time>{formatArchiveDate(post.data.date)} - </time>
+              <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+</BaseLayout>

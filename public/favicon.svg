@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Hexagon outline -->
+  <polygon
+    points="16,4 27,10 27,22 16,28 5,22 5,10"
+    fill="none"
+    stroke="#4f8cff"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+  />
+  <!-- Three dots on alternating corners, forming a triangle -->
+  <circle cx="16" cy="4"  r="2.2" fill="#e8615f" />
+  <circle cx="27" cy="22" r="2.2" fill="#e8615f" />
+  <circle cx="5"  cy="22" r="2.2" fill="#e8615f" />
+</svg>

@@ -1,16 +1,8 @@
-# Jekyll
-_site/
-.jekyll-cache
-.jekyll-metadata
-.sass-cache
-
-# Ruby
-.bundle/
-.byebug_history
-.ruby-gemset
-.ruby-version
-*.gem
-Gemfile.lock
+# Astro
+dist/
+.astro/
+node_modules/
+npm-debug.log*
 
 # Files
 .analysis
@@ -18,15 +10,9 @@ Gemfile.lock
 *.swp
 *~
 
-# Folders
-/vendor
-bbin/
-bin/
-coverage
-gh-pages/
-pkg/
-test/dest
-tmp/*
-
-#VS Code stuff
+# VS Code stuff
 .vscode
+
+# Some Claude stuff
+.claude
+CLAUDE.md

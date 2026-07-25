@@ -30,8 +30,7 @@ The only large string in there
 
 There we see some VBA code that downloads another two files (topsecret-maps.one and window.bat)
 
-```text
-
+```bat
 Function WmiExec(cmdLine )
     Dim objConfig
     Dim objProcess
@@ -78,7 +77,6 @@ First, let's use those substitutions and deobfuscate the code.
 For this, I wrote a simple powershell script:
 
 ```python
-
 def main():
         f = open('substitution.txt', 'r')
         substitutions = {}
@@ -108,8 +106,7 @@ if __name__=='__main__':
 ```
 
 In substitutions.txt, I have a list of strings that look like this:
-```bash
-
+```text
 "ualBOGvshk=ws"
 "PxzdwcSExs= /"
 "ndjtYQuanY=po"

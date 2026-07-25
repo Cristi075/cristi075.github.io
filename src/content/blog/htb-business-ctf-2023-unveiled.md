@@ -29,7 +29,6 @@ Since this is a 'cloud' challenge, I expect to see cloud services.
 So if I see S3, I'll try enumerating for S3 buckets first
 
 ```bash
-
 aws s3 --endpoint-url http://s3.unveiled.htb ls
 ```
 
@@ -40,7 +39,6 @@ We have two buckets: backups and website.
 Let's check out the content of each of those two buckets.  
 
 ```bash
-
 aws s3 --endpoint-url http://s3.unveiled.htb ls s3://unveiled-backups/
 aws s3 --endpoint-url http://s3.unveiled.htb ls s3://website-assets/
 ```
@@ -52,7 +50,6 @@ However, I could find a terraform (.tf) file in the backups bucket.
 Let's try reading it.
 
 ```bash
-
 aws s3 --endpoint-url http://s3.unveiled.htb cp s3://unveiled-backups/main.tf .
 ```
 
@@ -74,7 +71,6 @@ So maybe there's a way to see older versions of s3 data.
 After some googling, it looks like [s3api](https://docs.aws.amazon.com/cli/latest/reference/s3api/) is what can be used for this.  
 
 ```bash
-
 aws s3api --endpoint-url http://s3.unveiled.htb list-buckets
 aws s3api --endpoint-url http://s3.unveiled.htb list-objects --bucket unveiled-backups
 ```
@@ -86,7 +82,6 @@ And before anything else, I wanted to see if I can retrieve files using this.
 
 
 ```bash
-
 aws s3api --endpoint-url http://s3.unveiled.htb --bucket unveiled-backups --key main.tf
 ```
 
@@ -98,7 +93,6 @@ Yes, I can. No mure BurpSuite required.
 Then, I checked out if there are any older versions of the main.tf file.
 
 ```bash
-
 aws s3api --endpoint-url http://s3.unveiled.htb list-object-versions --bucket unveiled-backups --key main.tf
 ```
 
@@ -108,7 +102,6 @@ There's a deleted test.txt file and an older version of main.tf that has a few e
 Let's start with the older main.tf file.  
 
 ```bash
-
 aws s3api --endpoint-url http://s3.unveiled.htb get-object --bucket unveiled-backups --key main.tf --version-id e27a09ec-15db-484e-808e-b176d6eabcd7 main.tf
 cat main.tf
 ```

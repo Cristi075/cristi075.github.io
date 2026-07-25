@@ -55,8 +55,7 @@ We can confirm this by using a simple payload like ${1+1} and see that we get "2
 
 In order to get the flag, we'll use a simple payload: 
 
-```text
-
+```bash
  ${open('../flag.txt','r').read()}
 ```
 

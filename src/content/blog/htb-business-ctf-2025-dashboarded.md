@@ -85,9 +85,7 @@ Note: You need to have your AWS credentials set using aws-cli (or just written i
 After installing awscurl and setting up the APICaller credentials as the default credentials, I ran this command
 
 ```bash
-
-awscurl --service execute-api --region us-east-2 \  
--X GET "https://inyunqef0e.execute-api.us-east-2.amazonaws.com/api/private"
+awscurl --service execute-api --region us-east-2 -X GET "https://inyunqef0e.execute-api.us-east-2.amazonaws.com/api/private"
 ```
 
 <img src="/assets/img/HTB_Business_CTF_2025/dashboarded/dashboarded_09.png" alt="Using awscurl and obtaining the flag" class="center-image" />

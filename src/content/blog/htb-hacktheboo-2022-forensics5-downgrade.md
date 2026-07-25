@@ -45,7 +45,6 @@ First, let's export the data in a more readable format.
 For that we're going to use [EvtxECmd](https://github.com/EricZimmerman/evtx).
 
 ```powershell
-
 EvtxECmd.exe -f Security.evtx --json logs.json
 ```
 
@@ -64,7 +63,6 @@ Note: since we're using jq anyway, pretty printing is not necessary so we're not
 The script looks like this
 
 ```python
-
 import json
 
 logs = []
@@ -102,7 +100,6 @@ If you want to learn how these queries work start from scratch and add one eleme
 The command that we use will look like this
 
 ```bash
-
 jq '.[] | .Payload.EventData | select(type=="object") .Data | .[] | select(."@Name"=="AuthenticationPackageName") | ."#text"' output1.json | sort -u
 ```
 
@@ -118,7 +115,6 @@ So, the answer to the fourth question is **NTLM**
 We modify the previous query and make it print all the logs where the protocol was NTLM.  
 
 ```bash
-
 jq '.[] | . as $log | .Payload.EventData | select(type=="object") .Data | .[] | select(."@Name"=="AuthenticationPackageName") | select(."#text"=="NTLM") | $log' output1.json
 ```
 

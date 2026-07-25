@@ -34,7 +34,6 @@ The decoded command uses [Win32_MemoryArrayDevice](https://docs.microsoft.com/en
 After seeing that reference, I tried to look for other things that are related to that type of memory access using grep.  
 
 ```python
-
 strings OBJECTS.DATA | grep -i "memoryArray" -C5
 ```
 Note: The -C5 argument will display 5 lines above and below the line matched by grep.

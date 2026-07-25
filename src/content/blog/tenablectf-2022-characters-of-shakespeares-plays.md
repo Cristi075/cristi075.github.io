@@ -13,7 +13,7 @@ For this challenge we got a text file that was around 508KB large.
 
 The first few lines of the file are
 
-```
+```text
 Project Gutenberg's Characters of Shakespeare's Plays, by William Hazlitt
 
 This eBook is for the use of anyone anywhere at no cost and with
@@ -33,7 +33,7 @@ Note: Later on, I leared about [kdiff3](https://kdiff3.sourceforge.net/), which 
 For now, let's take a look at the content of the smaller file (the one from the challenge).
 In the first few lines we alread notice something.
 
-```
+```text
 Title: Characters of Shakespeare's Plays
 
 Author: William Hazlitt
@@ -61,7 +61,6 @@ My solution to check this was to make a Python script that finds the differences
 For finding the differences, I used difflib
 
 ```python
-
 import difflib
 
 def main():

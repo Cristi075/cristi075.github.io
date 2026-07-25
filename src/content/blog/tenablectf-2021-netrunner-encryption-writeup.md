@@ -25,9 +25,7 @@ We got an URL that lead to a PHP webpage. It was taking one input and was return
 
 We could also view the source of the page.
 
-<p>
 ```php
-
 <html>
 <body>
   <h1>Netrunner Encryption Tool</h1>
@@ -62,7 +60,6 @@ if(isset($_POST["do_encrypt"]))
 </body>
 </html>
 ```
-</p>
 
 We can observe the following things by analyzing this code:
 - The output is indeed based on the input (this is kind of expected...)  
@@ -96,9 +93,7 @@ Just don't forget to change the URL to the one in the challenge after you confir
 I used requests to send .. well, requests to the server and I printed the length of the returned ciphertext in each case.  
 The code that I used can be seen below.
 
-<p>
 ```python
-
 import requests
 import re
 import base64
@@ -139,7 +134,6 @@ def main():
 if __name__=='__main__':
 	main()
 ```
-</p>
 
 Now, let's take a look at the result that I got
 <img src="/assets/img/TenableCTF_2021/netrunner_length.png" alt="Analyzing the length of the ciphertext" class="center-image" />
@@ -159,10 +153,8 @@ Padding should be **unpredictable / random**. This not being the case here is pa
 
 Now let's take a look at how this implementation handles padding.
 
-<p>
+
 ```php
-
-
 function pad_data($data)
 {
   $flag = "flag{wouldnt_y0u_lik3_to_know}"; 
@@ -170,9 +162,8 @@ function pad_data($data)
   $pad_len = (16 - (strlen($data.$flag) % 16));
   return $data . $flag . str_repeat(chr($pad_len), $pad_len);
 }
-
 ```
-</p>
+
 
 Let's consider the message to be the text that was received from the user concatenated with the flag.  
 First, the length of the padding is determined by how many characters are missing in order to have a complete block, or in simpler terms, a message length that's a multiple of 16.  
@@ -223,10 +214,7 @@ Note: p there means a character used for padding.
 The code for actually doing this would be:  
 ( the get_ciphertext function was defined in the code snipped presented before)
 
-<p>
 ```python
-
-
 def check_null():
 	padding_char = chr(16)
 	crafted_cleartext = padding_char * 16
@@ -238,7 +226,6 @@ def check_null():
 	else:
 		print('Exploit does not work')
 ```
-</p>
 
 If everything went right, we'll see the 'exploit works' message and we can also print out the ciphertext and check out the blocks.
 
@@ -264,9 +251,9 @@ The cleartext should look something like this now.
 
 Now, the code that can be used for that check.  
 This will use the method described above to check if the given string is equal to the trailing part of the message (the flag, in this case).
-<p>
-```python
 
+
+```python
 def check_block(user_text):
 	padding_len = 16 - len(user_text)
 	padding_char = chr(padding_len)
@@ -278,7 +265,7 @@ def check_block(user_text):
 
 	return first_block == last_block2 or first_block == last_block
 ```
-</p>
+
 
 **Note**: I checked the last 2 blocks because I noticed (by using CyberChef + hex view, as described above) that sometimes it is the second last block instead of the last one.  
 It was that way quite consistently so I just checked both blocks. Maybe I'll find a better explanation for this later.  
@@ -295,9 +282,8 @@ This is the complete code used for this.
 
 <details>
   <summary>crypto.py (click to expand)</summary>
-<p>
-```python
 
+```python
 import requests
 import re
 import base64
@@ -363,7 +349,7 @@ def main():
 if __name__=='__main__':
 	main()
 ```
-</p>
+
 </details>
 
 And now let's see that code in action ...
@@ -402,9 +388,8 @@ Also, here you can see how the next steps will look. I also displayed the charac
 <img src="/assets/img/TenableCTF_2021/drawing_last_chars.png" alt="Revealing the last characters (drawing)" class="center-image" />
 
 And now, the code
-<p>
-```python
 
+```python
 def check_block2(user_text):
 	def check_block2(user_text):
 	known_block = '0cks_for_g0nks}'
@@ -416,7 +401,6 @@ def check_block2(user_text):
 
 	return first_block == last_block2 or first_block == last_block3
 ```
-</p>
 
 I changed the padding character to 0s because as I said, it doesn't matter.  
 And you will see the same thing that I noted before where I check multiple blocks.  
@@ -426,9 +410,8 @@ I think it could be made completely automated but that would consume significant
 
 <details>
   <summary>crypto.py (click to expand)</summary>
-<p>
-```python
 
+```python
 import requests
 import re
 import base64
@@ -516,9 +499,8 @@ def main():
 
 if __name__=='__main__':
 	main()
-
 ```
-</p>
+
 </details>
 
 

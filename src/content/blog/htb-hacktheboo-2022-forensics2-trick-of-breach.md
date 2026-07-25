@@ -30,7 +30,6 @@ A good starting point would be to get those hex strings and check if they mean a
 For that, the first step is exporting the data using tshark. (you can also use wireshark for this, tshark was easier for me)  
 
 ```bash
-
 tshark -r capture.pcap -x -T json -n "dns" >> data.json
 ```
 
@@ -43,7 +42,6 @@ Now we got the data in a json file we can process it with a tool like [jq](https
 First, we want to get only the DNS query out so we'll use this query for that.
 
 ```bash
-
 jq '.[]._source.layers.dns.Queries | keys | .[0]' data.json'
 ```
 
@@ -55,7 +53,6 @@ That's because we extracted both the DNS query and the server's response. It mig
 However, we can fix this easily by using awk. We'll display only the lines that have an even index (so, every other line).  
 
 ```bash
-
 jq '.[]._source.layers.dns.Queries | keys | .[0]' data.json | awk 'NR % 2 == 0'
 ```
 <img src="/assets/img/HackTheBoo_2022/trick_or_breach/extracting_data2.png" alt="Extracting data - remove every other line" class="center-image" />
@@ -65,7 +62,6 @@ The lines are the same length so this is easy to do with awk: we'll remove the f
 After we add that part, the command looks like this.
 
 ```bash
-
 jq '.[]._source.layers.dns.Queries | keys | .[0]' data.json | awk 'NR % 2 == 0' | awk '{ print substr($0, 2, length($0)-36) }'
 ```
 <img src="/assets/img/HackTheBoo_2022/trick_or_breach/extracting_data3.png" alt="Extracting data - extract hex string" class="center-image" />

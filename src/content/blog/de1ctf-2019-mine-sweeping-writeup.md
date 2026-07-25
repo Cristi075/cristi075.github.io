@@ -26,9 +26,8 @@ The script that I created can be seen below.
 
 <details>
   <summary>autosweep_explore.au3 (click to expand)</summary>
-<p>
-```text
 
+```text
 #include <AutoItConstants.au3>
 #include <FileConstants.au3>
 
@@ -98,7 +97,7 @@ For $i = $min_row To $max_row Step 1
    FileWrite($hFile, @CRLF)
 Next
 ```
-</p>
+
 </details>
 
 This should click on each cell, check if the yellow 'Game over' message appeared and mark the result with a 0 (mine) or 1 (safe) in a csv file.  
@@ -106,9 +105,8 @@ This part worked really well so I created a second autoit script that would play
 
 <details>
   <summary>autosweep_play.au3 (click to expand)</summary>
-<p>
-```text
 
+```text
 #include <AutoItConstants.au3>
 #include <FileConstants.au3>
 
@@ -181,7 +179,7 @@ For $i = $min_row To $max_row Step 1
    FileRead($hFile, 2)
 Next
 ```
-</p>
+
 </details>
 
 After running the second script, I quickly realized that I made some mistakes on the first one and as a result I got most of the cells that were covered by the yellow 'Game over' message wrong (almost all of them were marked as empty even if they were not). This was probably the result of a timing error;  I suspect that the program was not resetting the game after the 'Game over' message appeared by clicking on a regular cell that was not covered by that message.  
@@ -196,10 +194,9 @@ Maybe that's where the flag was hidden so I wrote a very quick python script to 
 
 <details>
   <summary>draw_qr.py (click to expand)</summary>
-<p>
-    ```python
 
-    from PIL import Image
+```python
+from PIL import Image
 import numpy as np
 
 t = np.zeros([30, 30])
@@ -222,9 +219,8 @@ for line in f:
 img = Image.fromarray(t.astype('uint8'))
 
 img.save("result.png")
-    
 ```
-</p>
+
 </details>
 
 The result was a QR code that was a bit damaged in the center, as expected. It was only 29x29 pixels so I had to magnify it a bit to make it easily readable. This can be easily done using an image viewer like [nomacs](https://github.com/nomacs/nomacs) (open-source) or an image editor.  

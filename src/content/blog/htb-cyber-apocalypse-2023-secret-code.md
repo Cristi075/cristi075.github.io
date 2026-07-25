@@ -91,7 +91,6 @@ And now we need a few more things:
 For the first signal, it will look like this.  
 I made it take the name from the column header in case I want to change this later (maybe the segments aren't correctly assigned)
 ```text
-
 =IF(A2=1; A$1; "")
 ```
 - Now let's apply this to all the segments and all the rows
@@ -101,7 +100,6 @@ Then, apply the formula (on all 7 columns) to the entire spreadsheet.
 - the last thing that we need is to concatenate the output of those segments
 In my case, that can be done with
 ```text
-
 =CONCAT(J2:P2)
 ```
 

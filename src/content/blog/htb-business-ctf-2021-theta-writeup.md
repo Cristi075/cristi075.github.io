@@ -45,9 +45,7 @@ This have us access to the code location for the 'billing' function.
 
 By accessing that URL we got an archive that contained a single python file, lambda_function.py
 
-<p>
 ```python
-
 import json
 
 def lambda_handler(event, context):
@@ -55,9 +53,7 @@ def lambda_handler(event, context):
         'statusCode': 200,
         'body': json.dumps('Still in development')
     }
-
 ```
-</p>
 
 The function does not do anything, it just returns 'Still in development'.
 
@@ -71,9 +67,7 @@ I edited the function above and made it return a slightly different message, zip
 When invoking the function, I could see the message being changed.  
 But we're here to hack something, so let's put in a reverse shell and see if that works.
 
-<p>
 ```python
-
 import json
 import socket,subprocess,os
 
@@ -91,7 +85,6 @@ def lambda_handler(event, context):
     }
 
 ```
-</p>
 
 I added a simple reverse shell in the function while keeping the returned message identical.  
 Then, I opened a listener on my machine and invoked the 'billing' function (using curl).

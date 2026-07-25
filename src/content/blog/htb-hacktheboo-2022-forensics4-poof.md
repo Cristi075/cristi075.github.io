@@ -48,7 +48,6 @@ For this, we'll have to analyze the memory dump and see a list of processes.
 We'll use the [linux_pstree](https://github.com/volatilityfoundation/volatility/wiki/Linux-Command-Reference#linux_pstree) Volatility plugin to see a list of processes.
 
 ```bash
-
 python vol.py -f mem.dmp --profile=Linuxubuntu1804x64 linux_pstree
 ```
 
@@ -64,7 +63,6 @@ For this, we'll have to obtain that file.
 First, let's use the [linux_bash](https://github.com/volatilityfoundation/volatility/wiki/Linux-Command-Reference#linux_bash) plugin and take a look at the bash history.
 
 ```bash
-
 python vol.py -f mem.dmp --profile=Linuxubuntu1804x64 linux_bash
 ```
 
@@ -78,7 +76,6 @@ For that, we can use the [linux_find_file](https://github.com/volatilityfoundati
 First, we have to find the file by path and we'll get an inode. Then, we'll use that inode to get the content of the file.  
 
 ```bash
-
 python vol.py -f mem.dmp --profile=Linuxubuntu1804x64 linux_find_file -F "/etc/passwd"
 python vol.py -f mem.dmp --profile=Linuxubuntu1804x64 linux_find_file -i 0xffff8a2a34722770 -O passwd
 ```
@@ -90,7 +87,6 @@ This means that the location we're looking for is /home/developer13371337/Docume
 We try to dump the file from memory and it looks like we can find it.
 
 ```bash
-
 python vol.py -f mem.dmp --profile=Linuxubuntu1804x64 linux_find_file -F "/home/developer13371337/Documents/halloween_python_game/pygaming-dev-13.37/configure"
 python vol.py -f mem.dmp --profile=Linuxubuntu1804x64 linux_find_file -i 0xffff8a2a3cba00e8 -O configure
 ```
@@ -99,6 +95,7 @@ python vol.py -f mem.dmp --profile=Linuxubuntu1804x64 linux_find_file -i 0xffff8
 The resulted file is identified as an ELF. However, we start having some problems with this file.  
 First, if we look at the output of 'strings' we see that it is a binary created with pyinstaller.  
 <img src="/assets/img/HackTheBoo_2022/poof/py_installer_strings.png" alt="Strings from ransomware sample" />
+
 But [pyinstxtractor](https://github.com/extremecoders-re/pyinstxtractor) won't recognize the file and won't extract its contents.  
 
 We also try to compute the md5 hash of this file and it is not the correct answer to the third question.  
@@ -131,6 +128,7 @@ So the answer is obviously **python**.
 
 In order to decompile the malware we first have to extract it by using [pyinstxtractor](https://github.com/extremecoders-re/pyinstxtractor).  
 <img src="/assets/img/HackTheBoo_2022/poof/extracted.png" alt="Extracted" class="center-image" />
+
 We get a bunch of files as a result. One of the notable ones is configure.pyc.  
 'pyc' files are basically compiled python files.  
 We can decompile them and read the code by using [uncompyle6](https://pypi.org/project/uncompyle6/) (for this version of python, for newer versions you should use [decompyle3](https://pypi.org/project/decompyle3/))
@@ -152,7 +150,6 @@ We can just copy that code and replace *encrypt* with *decrypt^.
 
 The code for the decryptor looks like this
 ```python
-
 from Crypto.Cipher import AES
 
 data = open('candy_dungeon.pdf.boo', 'rb').read()
@@ -168,8 +165,8 @@ open('candy_dungeon.pdf', 'wb').write(ct)
 We run it and we get the MD5 of the resulted file. We can also confirm that the file is identified as a PDF.  
 
 <img src="/assets/img/HackTheBoo_2022/poof/decrypting.png" alt="Decrypting the file" class="center-image" />
-So the answer to the last question is **3bc9f072f5a7ed4620f57e6aa8d7e1a1**, the hash of the decrypted PDF file.  
 
+So the answer to the last question is **3bc9f072f5a7ed4620f57e6aa8d7e1a1**, the hash of the decrypted PDF file.  
 
 ### Getting the flag
 

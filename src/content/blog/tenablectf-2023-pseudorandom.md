@@ -20,7 +20,6 @@ It involved a simple flaw in generating the key: instead of using a true random 
 For this challenge, we got some code
 
 ```python
-
 import random
 import time
 import datetime  
@@ -55,8 +54,7 @@ print(base64.b64encode(ciphertext).decode('utf-8'))
 
 And the output of that code
 
-```shell
-
+```text
 Flag Encrypted on 2023-08-02 10:27
 lQbbaZbwTCzzy73Q+0sRVViU27WrwvGoOzPv66lpqOWQLSXF9M8n24PE5y4K2T6Y
 ```
@@ -79,8 +77,6 @@ This means that we have to search through 60.000 keys. This is doable.
 First, I wrote a function to generate all possible keys based on a given ISO-formatted string.  
 This should return the 60.000 possible keys for any given string (in the format used by this challenge).
 ```python
-
-
 def generate_all_keys(partial_iso_string):
     result = []
 
@@ -107,7 +103,6 @@ def generate_all_keys(partial_iso_string):
 
 Then, something to use a given key and try to decrypt our text:
 ```python
-
 def test_key(key):
     ciphertext_bytes = base64.b64decode(ciphertext)
     cipher = AES.new(key, AES.MODE_CBC, iv)
@@ -126,10 +121,8 @@ Putting those together and adding a local test that would generate a ciphertext 
 
 <details>
   <summary>solve.py (click to expand)</summary>
-<p>
+
 ```python
-
-
 import random
 import time
 import datetime  
@@ -223,7 +216,7 @@ def main():
 if __name__=='__main__':
     main()
 ```
-</p>
+
 </details>
 
 Trying to run it in test mode
@@ -248,8 +241,6 @@ This is how the final code looks like:
 
 
 ```python
-
-
 import random
 import time
 import datetime  

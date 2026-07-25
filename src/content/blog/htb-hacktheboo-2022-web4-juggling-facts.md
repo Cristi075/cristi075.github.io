@@ -67,9 +67,8 @@ To make this a bit easier, I installed php8 on a VM and created a short script t
 
 <details>
   <summary>test.php (click to expand)</summary>
-<p>
-```php
 
+```php
 <?php
 
 $input = json_decode($argv[1], true);
@@ -87,7 +86,7 @@ var_dump($input['type'] === 'secrets');
 
 ?>
 ```
-</p>
+
 </details>
 
 The most common payloads for type juggling involve comparing strings to integers.  
@@ -109,7 +108,7 @@ Now let's try using it on the actual app.
 
 <img src="/assets/img/HackTheBoo_2022/juggling_facts/flag.png" alt="Getting the flag" class="center-image" />
  
- Success!
+Success!
 
 ### Can this vulnerability be fixed?
 

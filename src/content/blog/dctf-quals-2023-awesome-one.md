@@ -62,8 +62,7 @@ I got something that looks like this.
 I can exclude the last character (00) since that's just the null terminator for this string.
 
 
-```shell
-
+```text
 06 11 03 3e 23 26 76 24 71 74 24 70 72 72 23 23 74 75 72 7d 73 24 77 23 21 27 23 26 24 21 74 7d 20 23 71 72 20 24 72 7d 21 71 77 73 24 71 72 21 75 7c 72 24 71 7c 20 76 7d 75 76 23 72 20 7c 26 75 20 7c 73 38 00
 ```
 

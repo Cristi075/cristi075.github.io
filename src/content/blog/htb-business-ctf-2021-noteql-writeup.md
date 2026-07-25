@@ -27,17 +27,13 @@ And this is its response.
 This means that we could probably change the query and see other parts of the database.  
 First let's try learning more about the database.
 
-<p>
 
 ```json
-
-
 { 
     "query": "{ __schema { queryType { name, fields { name, description } } } }" 
 }
 
 ```
-</p>
 
 This is an introspection query; it gives you information about the queries supported by this GraphQL instance.  
 Introspection queries usually query the __schema field.  
@@ -49,10 +45,7 @@ Now let's see the results for that query.
 Before, the application was querying 'MyNotes'. But we see that we also have 'Note', 'NotesFrom' and 'AllNotes'.  
 Let's start by getting the content of 'AllNotes' since that seems to be the most comprehensive.  
 
-<p>
 ```json
-
-
 {
     "query":"{
         AllNotes {
@@ -62,9 +55,7 @@ Let's start by getting the content of 'AllNotes' since that seems to be the most
         }
     }"
 }
-
 ```
-</p>
 
 After sending that query we get this response.
 

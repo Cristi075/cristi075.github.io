@@ -18,7 +18,6 @@ This is my writeup for the Bucket machine from HackTheBox.eu and it contains my 
 
 We begin this with a nmap scan.
 ```bash
-
 nmap 10.10.11.143
 ```
 

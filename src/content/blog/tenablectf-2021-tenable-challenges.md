@@ -52,12 +52,9 @@ After the import was done, I chose to export a .nessus file. That is an XML file
 The first command that I ran was.
 
 
-<p>
 ```bash
-
 cat *.nessus | grep flag
 ```
-</p>
 
 <img src="/assets/img/TenableCTF_2021/tenable/mutant_flag.png" alt="Mutant flag" class="center-image" />
 

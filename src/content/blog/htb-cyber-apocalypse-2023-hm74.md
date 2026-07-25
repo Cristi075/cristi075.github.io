@@ -36,8 +36,7 @@ The data doesn't decode to anything obvious for now.
 
 Now, let's look at the Verilog module.  
 
-```text
-
+```verilog
 module encoder(
     input [3:0] data_in,
     output [6:0] ham_out
@@ -84,7 +83,6 @@ That would be 68 bytes (or 136 nibbles).
 For solving this, I implemented a python function that took 7bits (what I called an N-gram) from the received string, checked that the parity bits are correct and then returned the 4 data bits.  
 
 ```python
-
 def decode_ngram(ngram):
 	i0 = ngram[6]
 	i1 = ngram[5]
@@ -129,9 +127,8 @@ The full code looks like this
 
 <details>
   <summary>decode_v1.py (click to expand)</summary>
-<p>
-```python
 
+```python
 repaired_text = []
 
 def decode_ngram(ngram):
@@ -213,7 +210,7 @@ def main():
 if __name__=='__main__':
 	main()
 ```
-</p>
+
 </details>
 
 After running it, I got the following message:
@@ -248,9 +245,8 @@ The full code looks like this
 
 <details>
   <summary>decode.py (click to expand)</summary>
-<p>
-```python
 
+```python
 import collections
 from pwnlib.tubes.remote import remote
 
@@ -360,7 +356,7 @@ def main():
 if __name__=='__main__':
 	main()
 ```
-</p>
+
 </details>
 
 After running it, I got a flag that looked valid.

@@ -28,7 +28,6 @@ These packets seem to contain some raw data. By decoding some of that raw data u
 So first, we will isolate those packets. For that, I'll use tshark and run this simple command (it extracts all the ICMP packets that have a length of 1044)
 
 ```bash
-
 tshark -r dataexfil.pcap -x -T json -n "icmp && frame.len == 1044" >> icmp_data.json
 ```
 
@@ -36,7 +35,6 @@ We got those packets in a JSON file so right now we can now parse them with a py
 After a while, we get this script that gets all that data and outputs it into a file.  
 
 ```python
-
 import json
 
 infile = open('icmp_data.json', 'r')

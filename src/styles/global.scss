@@ -2,7 +2,7 @@
    original: https://github.com/pages-themes/hacker
 */
 
-@import "colors";
+@use "colors" as *;
 
 $body-background: $cod-grey !default;
 $body-foreground: $gallery !default;
